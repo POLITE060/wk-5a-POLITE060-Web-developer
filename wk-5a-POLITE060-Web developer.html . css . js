@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple interactive webpage using HTML, CSS, and JavaScript." />
+  <title>Interactive Web Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Web Project</h1>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#interactions">Interactions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="features">
+      <h2>JavaScript Features</h2>
+      <button id="greetBtn">Greet Me</button>
+      <button id="sumBtn">Calculate Sum</button>
+    </section>
+
+    <section id="interactions">
+      <h2>DOM Interactions</h2>
+      <ul id="itemList"></ul>
+      <button id="addItemBtn">Add Item</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Your Name</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+CSS
+
+/* Basic Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f4f4f4;
+  padding: 1rem;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #004466;
+  color: white;
+  padding: 1rem;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+.nav-list a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Main Content */
+main {
+  margin-top: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Responsive Layout */
+@media (max-width: 600px) {
+  .nav-list {
+    flex-direction: column;
+  }
+}
+
+JavaScript
+
+// Part 1: Variable declarations and conditions
+let userName = "Guest";
+let isLoggedIn = false;
+
+if (!isLoggedIn) {
+  console.log("User is not logged in.");
+} else {
+  console.log(`Welcome back, ${userName}!`);
+}
+
+// Part 2: Custom Functions
+function greetUser() {
+  alert(`Hello, ${userName}! Welcome to the site.`);
+}
+
+function calculateSum(a, b) {
+  const sum = a + b;
+  alert(`The sum of ${a} and ${b} is ${sum}`);
+}
+
+// Part 3: Loop Examples
+const items = ["Item 1", "Item 2", "Item 3"];
+
+// For loop
+for (let i = 0; i < items.length; i++) {
+  console.log(`For loop item: ${items[i]}`);
+}
+
+// ForEach loop
+items.forEach((item, index) => {
+  console.log(`ForEach item ${index + 1}: ${item}`);
+});
+
+// Part 4: DOM Interactions
+const greetBtn = document.getElementById("greetBtn");
+const sumBtn = document.getElementById("sumBtn");
+const addItemBtn = document.getElementById("addItemBtn");
+const itemList = document.getElementById("itemList");
+
+greetBtn.addEventListener("click", () => {
+  greetUser();
+});
+
+sumBtn.addEventListener("click", () => {
+  calculateSum(5, 7);
+});
+
+addItemBtn.addEventListener("click", () => {
+  const newItem = document.createElement("li");
+  newItem.textContent = `New Item ${itemList.children.length + 1}`;
+  itemList.appendChild(newItem);
+});
